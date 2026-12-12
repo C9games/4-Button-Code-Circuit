@@ -1,0 +1,4 @@
+This is the guide on how to setup your own codes. There is a variable named "code" towards the top of the actual IDE code file, which is where you can set the code you must find. You use the numbers 2, for red, 3,
+for blue, 4, for yellow, and finally 5, for green (or you could change the values each of these have on your own). The code must be 4 digits long, like the example code I gave which is "2434", which would make the code
+red yellow blue yellow. Of course, you can also change the colors you want, you can change what the length of the code is, and which numbers you use, though this is just the basics to using my version of the code.
+Finally, make sure you actually upload your code to the arduino!
