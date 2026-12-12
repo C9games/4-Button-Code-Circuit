@@ -1,0 +1,94 @@
+int buttonred = 2;
+int buttonblue = 3;
+int buttonyellow = 4;
+int buttongreen = 5;
+
+int ledred = 6;
+int ledgreen = 7;
+int buzzer = 8;
+
+int code = 2434;
+//set your code here ^
+int enteredCode = 0;
+int presses = 0;
+
+void setup() {
+
+  pinMode(buttonred, INPUT_PULLUP);
+  pinMode(buttonblue, INPUT_PULLUP);
+  pinMode(buttonyellow, INPUT_PULLUP);
+  pinMode(buttongreen, INPUT_PULLUP);
+
+  pinMode(ledred, OUTPUT);
+  pinMode(ledgreen, OUTPUT);
+}
+
+void loop() {
+
+  if (digitalRead(buttonred) == LOW) {
+    enteredCode = enteredCode * 10 + 2;
+    presses++;
+
+    while (digitalRead(buttonred) == LOW) {
+    }
+
+    delay(200);
+  }
+
+  if (digitalRead(buttonblue) == LOW) {
+    enteredCode = enteredCode * 10 + 3;
+    presses++;
+
+    while (digitalRead(buttonblue) == LOW) {
+    }
+
+    delay(200);
+  }
+
+  if (digitalRead(buttonyellow) == LOW) {
+    enteredCode = enteredCode * 10 + 4;
+    presses++;
+
+    while (digitalRead(buttonyellow) == LOW) {
+    }
+
+    delay(200);
+  }
+
+  if (digitalRead(buttongreen) == LOW) {
+    enteredCode = enteredCode * 10 + 5;
+    presses++;
+
+    while (digitalRead(buttongreen) == LOW) {
+    }
+
+    delay(200);
+  }
+
+  if (presses == 4) {
+
+    if (enteredCode == code) {
+
+      digitalWrite(ledgreen, HIGH);
+      tone(buzzer, 2000);
+
+      delay(1000);
+
+      digitalWrite(ledgreen, LOW);
+      noTone(buzzer);
+    }
+    else {
+
+      digitalWrite(ledred, HIGH);
+      tone(buzzer, 500);
+
+      delay(1000);
+
+      digitalWrite(ledred, LOW);
+      noTone(buzzer);
+    }
+
+    enteredCode = 0;
+    presses = 0;
+  }
+}
